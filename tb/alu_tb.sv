@@ -1,51 +1,78 @@
+
 module tb_alu;
 
     logic [31:0] a, b;
-    logic [2:0] sel;
-    logic zero;
-    logic [63:0] alu_out;
+    logic [5:0] sel;
 
+    logic [31:0] alu_out;
+    logic carry, borrow, overflow, zero, negative;
+
+    // DUT
     alu uut (
         .a(a),
         .b(b),
         .sel(sel),
+        .alu_out(alu_out),
+        .carry(carry),
+        .borrow(borrow),
+        .overflow(overflow),
         .zero(zero),
-        .alu_out(alu_out)
+        .negative(negative)
     );
 
     initial begin
+
         $dumpfile("alu.vcd");
         $dumpvars(0, tb_alu);
 
-        a = 32'd10; b = 32'd5;
+        $monitor("Time=%0t | SEL=%b | A=%b | B=%b | ALU_OUT=%b | Carry=%b | Borrow=%b | Overflow=%b | Zero=%b | Negative=%b",
+                 $time, sel, a, b, alu_out, carry, borrow, overflow, zero, negative);
 
-        sel = 3'b000; #10;
-        $monitor("ADD: %h Zero=%b", alu_out, zero);
+        // Initial values
+        a = 32'd10;
+        b = 32'd2;
 
-        sel = 3'b001; #10;
-        //$display("SUB: %h Zero=%b", alu_out, zero);
+        // 1. ADD
+        sel = 6'b000000; #10;
 
-        sel = 3'b010; #10;
-      //  $display("MUL: %h Zero=%b", alu_out, zero);
+        // 2. SUB
+        sel = 6'b000001; #10;
 
-        sel = 3'b011; #10;
-      //  $display("DIV: %h Zero=%b", alu_out, zero);
+        // 3. XOR
+        sel = 6'b000011; #10;
 
-        sel = 3'b100; #10;
-      //  $display("OR:  %h Zero=%b", alu_out, zero);
+        // 4. AND
+        sel = 6'b000100; #10;
 
-        sel = 3'b101; #10;
-      //  $display("XOR: %h Zero=%b", alu_out, zero);
+        // 5. OR
+        sel = 6'b000101; #10;
 
-        sel = 3'b110; #10;
-      //  $display("NOR: %h Zero=%b", alu_out, zero);
+        // 6. SLL
+        sel = 6'b000110; #10;
 
-        // Test zero flag using subtraction
-        a = 32'd10; b = 32'd10;
-        sel = 3'b001; #10;
-        $display("SUB ZERO TEST: %h Zero=%b", alu_out, zero);
+        // 7. SRL
+        sel = 6'b000111; #10;
+
+        // 8. SRA
+        sel = 6'b001000; #10;
+
+        // 9. SLTU
+        a = 32'd10;
+        b = 32'd20;
+        sel = 6'b001001; #10;
+
+        // 10. SLT
+        a = -32'd10;
+        b = 32'd5;
+        sel = 6'b001010; #10;
+
+        // Zero flag test
+        a = 32'd10;
+        b = 32'd10;
+        sel = 6'b000001; #10;
 
         $finish;
+
     end
 
 endmodule
