@@ -1,0 +1,66 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/aarch64-linux-gnu/ivl/v2009.vpi";
+S_0xc1ee7fc5a640 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0xc1ee7fc5a7d0 .scope module, "branch_control" "branch_control" 3 2;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "branch";
+    .port_info 1 /INPUT 1 "zero";
+    .port_info 2 /OUTPUT 1 "pcsrc";
+o0xe75f926ef018 .functor BUFZ 1, C4<z>; HiZ drive
+o0xe75f926ef078 .functor BUFZ 1, C4<z>; HiZ drive
+L_0xc1ee7fc6f7c0 .functor AND 1, o0xe75f926ef018, o0xe75f926ef078, C4<1>, C4<1>;
+v0xc1ee7fc5bfe0_0 .net "branch", 0 0, o0xe75f926ef018;  0 drivers
+v0xc1ee7fc6ec00_0 .net "pcsrc", 0 0, L_0xc1ee7fc6f7c0;  1 drivers
+v0xc1ee7fc6ecc0_0 .net "zero", 0 0, o0xe75f926ef078;  0 drivers
+S_0xc1ee7fc5be50 .scope module, "tb_mux_pc" "tb_mux_pc" 4 1;
+ .timescale 0 0;
+v0xc1ee7fc6f440_0 .var "branch_target", 31 0;
+v0xc1ee7fc6f520_0 .net "pc_next", 31 0, L_0xc1ee7fc6f8c0;  1 drivers
+v0xc1ee7fc6f5f0_0 .var "pc_plus4", 31 0;
+v0xc1ee7fc6f6f0_0 .var "pcsrc", 0 0;
+S_0xc1ee7fc6ede0 .scope module, "uut" "mux_pc" 4 7, 3 12 0, S_0xc1ee7fc5be50;
+ .timescale 0 0;
+    .port_info 0 /INPUT 32 "pc_plus4";
+    .port_info 1 /INPUT 32 "branch_target";
+    .port_info 2 /INPUT 1 "pcsrc";
+    .port_info 3 /OUTPUT 32 "pc_next";
+v0xc1ee7fc6f030_0 .net "branch_target", 31 0, v0xc1ee7fc6f440_0;  1 drivers
+v0xc1ee7fc6f130_0 .net "pc_next", 31 0, L_0xc1ee7fc6f8c0;  alias, 1 drivers
+v0xc1ee7fc6f210_0 .net "pc_plus4", 31 0, v0xc1ee7fc6f5f0_0;  1 drivers
+v0xc1ee7fc6f2d0_0 .net "pcsrc", 0 0, v0xc1ee7fc6f6f0_0;  1 drivers
+L_0xc1ee7fc6f8c0 .functor MUXZ 32, v0xc1ee7fc6f5f0_0, v0xc1ee7fc6f440_0, v0xc1ee7fc6f6f0_0, C4<>;
+    .scope S_0xc1ee7fc5be50;
+T_0 ;
+    %vpi_call/w 4 15 "$dumpfile", "mux_pc.vcd" {0 0 0};
+    %vpi_call/w 4 16 "$dumpvars", 32'sb00000000000000000000000000000000, S_0xc1ee7fc5be50 {0 0 0};
+    %pushi/vec4 4, 0, 32;
+    %store/vec4 v0xc1ee7fc6f5f0_0, 0, 32;
+    %pushi/vec4 32, 0, 32;
+    %store/vec4 v0xc1ee7fc6f440_0, 0, 32;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0xc1ee7fc6f6f0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 4 22 "$display", "PCSrc=%b PC_Next=%h", v0xc1ee7fc6f6f0_0, v0xc1ee7fc6f520_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0xc1ee7fc6f6f0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 4 25 "$display", "PCSrc=%b PC_Next=%h", v0xc1ee7fc6f6f0_0, v0xc1ee7fc6f520_0 {0 0 0};
+    %vpi_call/w 4 27 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "rtl/mux_pc_branch_ctrl.sv";
+    "tb/mux_pc_tb.sv";

@@ -1,0 +1,38 @@
+$date
+	Wed Nov 25 11:11:49 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_branch_control $end
+$var wire 1 ! pcsrc $end
+$var reg 1 " branch $end
+$var reg 1 # zero $end
+$scope module uut $end
+$var wire 1 " branch $end
+$var wire 1 ! pcsrc $end
+$var wire 1 # zero $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+0#
+0"
+0!
+$end
+#10
+1"
+#20
+1!
+1#
+#30
+0!
+0"
+#40

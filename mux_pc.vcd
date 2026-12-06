@@ -1,0 +1,40 @@
+$date
+	Wed Nov 25 11:14:59 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_mux_pc $end
+$var wire 32 ! pc_next [31:0] $end
+$var reg 32 " branch_target [31:0] $end
+$var reg 32 # pc_plus4 [31:0] $end
+$var reg 1 $ pcsrc $end
+$scope module uut $end
+$var wire 32 % branch_target [31:0] $end
+$var wire 32 & pc_plus4 [31:0] $end
+$var wire 1 $ pcsrc $end
+$var wire 32 ' pc_next [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100 '
+b100 &
+b100000 %
+0$
+b100 #
+b100000 "
+b100 !
+$end
+#10
+b100000 !
+b100000 '
+1$
+#20

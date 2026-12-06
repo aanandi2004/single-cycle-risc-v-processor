@@ -27,6 +27,21 @@ module tb_data_mem;
     initial begin
         $dumpfile("data_mem.vcd");
         $dumpvars(0, tb_data_mem);
+
+        $monitor()
+        rst=1;
+        #10;
+        rst = 0;
+        #10;
+        memwrite=1;
+        #10;
+        write_data = 32'h0000000A;
+        #10;
+        memwrite = 0;
+        #10
+        memread =1; 
+
+
         $finish;
     end
 

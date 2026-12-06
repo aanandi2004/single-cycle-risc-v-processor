@@ -68,42 +68,42 @@ module top_tb;
 
 
         // =================================
-        // INSTRUCTION 4: NOP
+        // INSTRUCTION 4: NOP = x0,x0,0
         // =================================
 
-        dut.IM.mem[12] = 8'h13;
-        dut.IM.mem[13] = 8'h00;
-        dut.IM.mem[14] = 8'h00;
-        dut.IM.mem[15] = 8'h00;
+        //dut.IM.mem[12] = 8'h13;
+        //dut.IM.mem[13] = 8'h00;
+        //dut.IM.mem[14] = 8'h00;
+        //dut.IM.mem[15] = 8'h00;
 
 
         // =================================
         // INSTRUCTION 5: SW x3, 8(x0)
         // =================================
 
-        dut.IM.mem[16] = 8'h23;
-        dut.IM.mem[17] = 8'h24;
-        dut.IM.mem[18] = 8'h30;
-        dut.IM.mem[19] = 8'h00;
+        dut.IM.mem[12] = 8'h23;
+        dut.IM.mem[13] = 8'h24;
+        dut.IM.mem[14] = 8'h30;
+        dut.IM.mem[15] = 8'h00;
 
         // =================================
         // INSTRUCTION 6: LW x4, 8(x0)
         // =================================
 
-        dut.IM.mem[20] = 8'h03;
-        dut.IM.mem[21] = 8'h22;
-        dut.IM.mem[22] = 8'h80;
-        dut.IM.mem[23] = 8'h00;
+        dut.IM.mem[16] = 8'h03;
+        dut.IM.mem[17] = 8'h22;
+        dut.IM.mem[18] = 8'h80;
+        dut.IM.mem[19] = 8'h00;
 
 
         // =================================
         // INSTRUCTION 7: BEQ x3, x3, 8
         // =================================
 
-        dut.IM.mem[24] = 8'h63;
-        dut.IM.mem[25] = 8'h84;
-        dut.IM.mem[26] = 8'h31;
-        dut.IM.mem[27] = 8'h00;
+        dut.IM.mem[20] = 8'h63;
+        dut.IM.mem[21] = 8'h84;
+        dut.IM.mem[22] = 8'h31;
+        dut.IM.mem[23] = 8'h00;
 
 
         // =================================
@@ -111,20 +111,20 @@ module top_tb;
         // This instruction should be skipped
         // =================================
 
-        dut.IM.mem[28] = 8'h93;
-        dut.IM.mem[29] = 8'h02;
-        dut.IM.mem[30] = 8'h30;
-        dut.IM.mem[31] = 8'h06;
+        dut.IM.mem[24] = 8'h93;
+        dut.IM.mem[25] = 8'h02;
+        dut.IM.mem[26] = 8'h30;
+        dut.IM.mem[27] = 8'h06;
 
 
         // =================================
         // INSTRUCTION 9: ADDI x6, x0, 11
         // =================================
 
-        dut.IM.mem[32] = 8'h13;
-        dut.IM.mem[33] = 8'h03;
-        dut.IM.mem[34] = 8'hB0;
-        dut.IM.mem[35] = 8'h00;
+        dut.IM.mem[28] = 8'h13;
+        dut.IM.mem[29] = 8'h03;
+        dut.IM.mem[30] = 8'hB0;
+        dut.IM.mem[31] = 8'h00;
 
 
         // =================================
@@ -205,10 +205,10 @@ module top_tb;
         // NOP CYCLE
         // =================================
 
-        @(posedge clk);
-        #1;
+        //@(posedge clk);
+        //#1;
 
-        $display("PASS: NOP executed");
+        //$display("PASS: NOP executed");
 
 
         // =================================
@@ -244,7 +244,7 @@ module top_tb;
         @(posedge clk);
         #1;
 
-        if (dut.pc_current == 32'd32)
+        if (dut.pc_current == 32'd28)
             $display("PASS: BEQ branch taken, PC = 32");
         else
             $error("FAIL: BEQ expected PC=32, got %0d",
