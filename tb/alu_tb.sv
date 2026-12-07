@@ -25,7 +25,7 @@ module tb_alu;
         $dumpfile("alu.vcd");
         $dumpvars(0, tb_alu);
 
-        $monitor("Time=%0t | SEL=%b | A=%b | B=%b | ALU_OUT=%b | Carry=%b | Borrow=%b | Overflow=%b | Zero=%b | Negative=%b",
+        $monitor("Time=%0t | SEL=%0b | A=%0b | B=%0b | ALU_OUT=%0b | Carry=%0b | Borrow=%0b | Overflow=%0b | Zero=%0b | Negative=%0b",
                  $time, sel, a, b, alu_out, carry, borrow, overflow, zero, negative);
 
         // Initial values
